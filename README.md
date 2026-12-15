@@ -43,7 +43,9 @@ JEPGeR combines a joint-embedding predictive architecture (JEPA) with conditiona
 
 ### 1. Set up the environment and weights
 
-Use Python 3.11 and an NVIDIA GPU with BF16 support. Run the following commands from the repository root. Download the [100,000-step JEPGeR EMA checkpoint](https://github.com/liyijin6815/JEPGeR/releases/download/v0.1.0/jepger_100k_ema.pt) and the [adapted MAISI autoencoder](https://github.com/liyijin6815/JEPGeR/releases/download/v0.1.0/maisi_fetal_vae.pt) from the same release and save both files in `weights/`. The commands use the CUDA 12.6 PyTorch build and fetch the Qwen text encoder at the revision used in the experiments. [PyTorch installation reference](https://pytorch.org/get-started/previous-versions/#v291)
+Use Python 3.11 and an NVIDIA GPU with BF16 support. Run the following commands from the repository root. The commands use the CUDA 12.6 PyTorch build and fetch the Qwen text encoder at the revision used in the experiments. [PyTorch installation reference](https://pytorch.org/get-started/previous-versions/#v291)
+
+For inference, place `jepger_100k_ema.pt` and `maisi_fetal_vae.pt` in `weights/`. Both checkpoints are listed under **Releases → v0.1.0** in the public GitHub repository. The anonymous mirror provides the code and [checkpoint checksums](weights/SHA256SUMS).
 
 ```bash
 python3 -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
@@ -82,4 +84,4 @@ python3 scripts/generate.py \
 
 ## Reproducing the experiments
 
-This package contains the model and training objective, together with the inference code and weights. Reproducing training and the paper's cohort-level evaluation requires access to the original image–report pairs and the associated data splits, latent caches, and evaluation inputs. The included example is synthetic.
+This repository contains the model, training objective, and inference code. Inference requires the two checkpoints described above. Reproducing training and the paper's cohort-level evaluation requires access to the original image–report pairs and the associated data splits, latent caches, and evaluation inputs. The included example is synthetic.
