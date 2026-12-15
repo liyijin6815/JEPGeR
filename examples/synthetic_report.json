@@ -1,0 +1,7 @@
+{
+  "findings": "左侧侧脑室三角区增宽，左侧宽约12毫米，右侧宽约8毫米。小脑形态正常。",
+  "diagnosis": "左侧侧脑室增宽。",
+  "gestational_age_weeks": 30.0,
+  "sequence": "TSE",
+  "width_mm_left_right": [12.0, 8.0]
+}
