@@ -45,7 +45,12 @@ JEPGeR combines a joint-embedding predictive architecture (JEPA) with conditiona
 
 Use Python 3.11 and an NVIDIA GPU with BF16 support. Run the following commands from the repository root. The commands use the CUDA 12.6 PyTorch build and fetch the Qwen text encoder at the revision used in the experiments. [PyTorch installation reference](https://pytorch.org/get-started/previous-versions/#v291)
 
-For inference, place `jepger_100k_ema.pt` and `maisi_fetal_vae.pt` in `weights/`. Both checkpoints are listed under **Releases → v0.1.0** in the public GitHub repository. The anonymous mirror provides the code and [checkpoint checksums](weights/SHA256SUMS).
+Download both checkpoints from release `v0.1.0` and save them in `weights/`.
+
+- [JEPGeR 100,000-step EMA checkpoint](https://github.com/liyijin6815/JEPGeR/releases/download/v0.1.0/jepger_100k_ema.pt)
+- [Fetal MRI–adapted MAISI autoencoder checkpoint](https://github.com/liyijin6815/JEPGeR/releases/download/v0.1.0/maisi_fetal_vae.pt)
+
+The inference script verifies both files against [SHA-256 checksums](weights/SHA256SUMS).
 
 ```bash
 python3 -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
@@ -62,7 +67,7 @@ snapshot_download(
 PY
 ```
 
-The 100,000-step inference checkpoint includes JEPGeR's EMA generator, latent and age normalization, and the width readout. The second checkpoint contains the frozen, fetal-MRI-adapted MAISI autoencoder. Both are verified against the supplied checksums before loading. [Project weights and checksums](weights/) · [Pinned Qwen text encoder](https://huggingface.co/Qwen/Qwen3-Embedding-4B/tree/5cf2132abc99cad020ac570b19d031efec650f2b)
+The 100,000-step inference checkpoint includes JEPGeR's EMA generator, latent and age normalization, and the width readout. The second checkpoint contains the frozen, fetal-MRI-adapted MAISI autoencoder. [Pinned Qwen text encoder](https://huggingface.co/Qwen/Qwen3-Embedding-4B/tree/5cf2132abc99cad020ac570b19d031efec650f2b)
 
 ### 2. Provide a report
 
