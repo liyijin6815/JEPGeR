@@ -1,10 +1,10 @@
 # JEPGeR
 
-**Joint-Embedding Prediction for 3D Fetal Brain MRI Synthesis from Radiology Reports**
+**Joint-Embedding Prediction for 3D Fetal Brain MRI Generation from Radiology Reports**
 
 ## Task
 
-JEPGeR synthesizes a 3D fetal brain MR volume from a radiology report. Inputs include the imaging findings and diagnostic impression, gestational age, MRI sequence (TSE or BTFE), and optional left and right lateral ventricular atrial widths in millimeters. The generator starts from Gaussian noise and outputs a NIfTI volume on a 0.8 mm isotropic grid.
+JEPGeR generates a 3D fetal brain MR volume from a radiology report. Inputs include the imaging findings and diagnostic impression, gestational age, MRI sequence (TSE or BTFE), and optional left and right lateral ventricular atrial widths in millimeters. The generator starts from Gaussian noise and outputs a NIfTI volume on a 0.8 mm isotropic grid.
 
 ## Method
 
